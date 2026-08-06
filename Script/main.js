@@ -33,34 +33,55 @@ class Producto {
 }
 
 // Se crean 3 prodcutos a la lista.
-const producto1 = new Producto("Periféricos", "TK-001", "Teclado Mecánico", 45000, 10);
-const producto2 = new Producto("Monitores", "MN-001", "Monitor 24 Pulgadas", 120000, 5);
-const producto3 = new Producto("Perifericos", "MS-002", "Mouse Inalámbrico", 25000, 15);
+const inventario = [
+    new Producto("Periférico", "TK-001", "Teclado Mecánico", 45000, 10),
+    new Producto("Periférico", "MN-001", "Monitor 24 Pulgadas", 120000, 5),
+    new Producto("Periférico", "Logitech g199", "Mouse Inalámbrico", 50000, 15),
+    new Producto("Periférico", "Logitech g200", "Auriculares inalambricos", 60000, 15),
+    new Producto("Componente", "Kingston", "Memorias RAM", 25000, 20),
+    new Producto("Componente", "Kingston", "Disco Duro SSD", 50000, 7),
+    new Producto("Componente", "Nvidia 3090 ti", "Tarjeta Gráfica", 5000000, 1),
+    new Producto("Componente", "i5 12400kF", "Procesador Intel", 200000, 9),
+    new Producto("Componente", "MSi 700wt", "Fuente de poder", 70000, 5)
+];
 
 // Se muestran en consola
-console.log("SE VENDEN LOS SIGUIENTES PRODUCTOS:");
-console.log(producto1);
-console.log(producto2);
-console.log(producto3);
-console.log("\n HAY DESCUENTOS DISPONIBLES EN LOS PRODUCTOS:");
+console.log("INVENTARIO INICIAL:");
+console.table(inventario)
 
-//Se aplica un descuento al producto1. Si solo 1, todo es marketing.
-producto1.aplicarDescuento(10);
+//Se exige al cliente que busque elemento en la lista
+const modeloABuscar = prompt("Ingresa el modelo del producto a buscar");
+const productoEncontrado = inventario.find(producto => producto.modelo.toLowerCase() === modeloABuscar?.toLowerCase());
+if (productoEncontrado) {
+    console.log("\n--- Resultado de Búsqueda con .find() ---");
+    console.log("Producto encontrado:", productoEncontrado);
+} else {
+    console.log(`\nNo se encontró ningún producto con el modelo "${modeloABuscar}".`);
+}
 
-// Simulamos una venta en el producto2
-producto2.vender(2);
+// Se le pide al cliente que filtre los prodcutos segun la categoría que desee.
+const categoriaABuscar = prompt("Ingresa la categoría a filtrar (ej: Periféricos, Componentes):");
+const productosFiltrados = inventario.filter(producto => producto.categoria.toLowerCase() === categoriaABuscar?.toLowerCase());
+
+console.log(`\n--- Resultado de Búsqueda con .filter() (Categoría: ${categoriaABuscar}) ---`);
+if (productosFiltrados.length > 0) {
+    console.table(productosFiltrados);
+} else {
+    console.log("No se encontraron productos en esa categoría.");
+}
 
 // Se muestra el precio con IVA de los productos
-const precioConIvaP1 = producto1.sumarIva();
-const precioConIvaP2 = producto2.sumarIva();
-const precioConIvaP3 = producto3.sumarIva();
+const productosConIva = inventario.map(producto => {
+    return {
+        nombre: producto.nombre,
+        modelo: producto.modelo,
+        precioBase: producto.precio,
+        precioFinalConIVA: producto.sumarIva()
+    };
+});
 
 // Se muestran los precios con IVA en consola
-console.log(`El precio de ${producto1.nombre} con IVA es: $${precioConIvaP1}`);
-console.log(`El precio de ${producto2.nombre} con IVA es: $${precioConIvaP2}`);
-console.log(`El precio de ${producto3.nombre} con IVA es: $${precioConIvaP3}`);
-
-console.log("\n PRECIO FINAL DE LOS PRODUCTOS:");
-console.log(producto1);
-console.log(producto2);
-console.log(producto3);
+console.log("\nPrecios con IVA");
+productosConIva.forEach(producto => {
+    console.log(`El precio de ${producto.nombre} con IVA es: $${producto.precioFinalConIVA}`);
+});
